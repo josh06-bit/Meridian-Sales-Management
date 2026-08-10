@@ -3,6 +3,8 @@
 A single-file sales dashboard (`index.html`) served by Google Apps Script (`code.gs`), reading the **Data** sheet of a Google Sheets workbook. Tailwind CSS for layout, Apache ECharts for visualisation, all via CDN. If Apps Script is unreachable the dashboard falls back to a deterministic development dataset so the UI never breaks.
 
 [Online_retail](https://docs.google.com/spreadsheets/d/1OJeJ4kGSH0Ljusr799bY37pWIvmcHI7v6GLzX4vQc-I/edit?usp=sharing)
+<br>
+[Live dashboard](https://script.google.com/macros/s/AKfycbzmQ5ctfAepy4F_6uMKqs1EyFiQ4TsGMpmmshiU_AQ/dev)
 
 **Views:** Overview · Orders · Products · Customers — all driven by one shared filter state (Day / Month / Year, search, country, minimum line value).
 
