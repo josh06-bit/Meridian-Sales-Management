@@ -1,6 +1,6 @@
 # Meridian — Sales Management Dashboard
 
-A single-file sales dashboard (`index.html`) served by Google Apps Script (`code.gs`), reading the **Data** sheet of a Google Sheets workbook. Tailwind CSS for layout, Apache ECharts for visualisation, all via CDN. If Apps Script is unreachable the dashboard falls back to a deterministic development dataset so the UI never breaks.
+A single-file sales dashboard ([`index.html`](https://docs.google.com/spreadsheets/d/1OJeJ4kGSH0Ljusr799bY37pWIvmcHI7v6GLzX4vQc-I/edit?usp=sharing)) served by Google Apps Script (`code.gs`), reading the **Data** sheet of a Google Sheets workbook. Tailwind CSS for layout, Apache ECharts for visualisation, all via CDN. If Apps Script is unreachable the dashboard falls back to a deterministic development dataset so the UI never breaks.
 
 **Views:** Overview · Orders · Products · Customers — all driven by one shared filter state (Day / Month / Year, search, country, minimum line value).
 
