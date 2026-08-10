@@ -8,6 +8,11 @@ A single-file sales dashboard (`index.html`) served by Google Apps Script (`code
 
 ---
 
+<img width="1812" height="910" alt="image" src="https://github.com/user-attachments/assets/b69bd156-7189-4972-8cc3-6fd9e596eb8b" />
+
+
+---
+
 ## Ten questions this dashboard answers
 
 > **About the figures below.** Every number comes from the bundled development dataset — 889 transaction lines, 320 invoices, 162 customers, 16 products, 10 markets, covering 2 Jan – 28 Dec 2011, totalling **£88,566.97** in revenue and **24,825** units. The dataset is seeded and deterministic, so these results reproduce exactly on any machine. Point `CONFIG.APPS_SCRIPT_URL` at a live deployment (or open the web app directly) and every figure recalculates from the real sheet without a code change.
