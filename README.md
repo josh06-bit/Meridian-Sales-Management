@@ -1,206 +1,239 @@
-# Meridian — Sales Management Dashboard
+# Retail Sales Performance Dashboard
 
-A single-file sales dashboard (`index.html`) served by Google Apps Script (`code.gs`), reading the **Data** sheet of a Google Sheets workbook. Tailwind CSS for layout, Apache ECharts for visualisation, all via CDN. If Apps Script is unreachable the dashboard falls back to a deterministic development dataset so the UI never breaks.
+## Project Overview
 
-[Online_retail](https://docs.google.com/spreadsheets/d/1OJeJ4kGSH0Ljusr799bY37pWIvmcHI7v6GLzX4vQc-I/edit?usp=sharing)
+<img width="1605" height="900" alt="image" src="https://github.com/user-attachments/assets/67feff48-ee71-4b8d-ad14-aaede1c414f9" />
+
+[View Interactive Power BI Dashboard](https://app.powerbi.com/view?r=eyJrIjoiNzViMDM5NTAtNTY2Mi00NDJjLWE1YTctYmY5YTBlYThjNDVkIiwidCI6ImE1ZjVhMjkzLWFhZjItNGMzYy04NWYxLTUyYjkxYTdlY2EyZSIsImMiOjEwfQ%3D%3D)
 <br>
-[Live dashboard](https://script.google.com/macros/s/AKfycbzmQ5ctfAepy4F_6uMKqs1EyFiQ4TsGMpmmshiU_AQ/dev)
 
-**Views:** Overview · Orders · Products · Customers — all driven by one shared filter state (Day / Month / Year, search, country, minimum line value).
+This project is an interactive **Power BI Retail Sales Dashboard** created to analyze sales performance across revenue, orders, products, customers, countries, and time.
 
----
+The dashboard is divided into four pages:
 
-<img width="1812" height="910" alt="image" src="https://github.com/user-attachments/assets/b69bd156-7189-4972-8cc3-6fd9e596eb8b" />
+- **Executive Overview** – overall business performance and key insights
+- **Orders Overview** – order volume, average items per order, and order trends
+- **Products Overview** – product revenue and units sold
+- **Customers Overview** – customer value, top customers, and customer concentration
 
+The dashboard contains two interactive filters:
 
----
+- **Country dropdown** – select a specific market or view all countries
+- **Date slider** – change the analysis period
 
-## Ten questions this dashboard answers
+All KPIs, charts, and tables update based on the selected filters.
 
-> **About the figures below.** Every number comes from the bundled development dataset — 889 transaction lines, 320 invoices, 162 customers, 16 products, 10 markets, covering 2 Jan – 28 Dec 2011, totalling **£88,566.97** in revenue and **24,825** units. The dataset is seeded and deterministic, so these results reproduce exactly on any machine. Point `CONFIG.APPS_SCRIPT_URL` at a live deployment (or open the web app directly) and every figure recalculates from the real sheet without a code change.
+----
 
----
+# Business Questions
 
-### 1. Where does revenue actually come from?
+The dashboard was designed to answer the following 10 retail business questions.
 
-**Answer:** The United Kingdom contributes **£49,989 (56.4%)**, with the remaining 43.6% spread across nine export markets.
+## 1. How much revenue did the business generate?
 
-| Market | Revenue | Share |
-|---|---:|---:|
-| United Kingdom | £49,989 | 56.4% |
-| France | £8,104 | 9.2% |
-| Netherlands | £5,985 | 6.8% |
-| EIRE | £5,774 | 6.5% |
-| Spain | £5,054 | 5.7% |
-| Germany | £5,008 | 5.7% |
-| Other 4 markets | £8,653 | 9.8% |
-
-**Insight:** The home market is the anchor, but no single export market exceeds 10% — international revenue is genuinely diversified rather than dependent on one neighbour.
-
-**Recommendation:** Treat France, the Netherlands, EIRE, Spain and Germany as one "near-Europe" cluster worth £29.9k (33.8%). A shared shipping and pricing policy across those five is likelier to move the needle than five separate country strategies.
+**Answer:**  
+The business generated approximately **10.0M in total revenue** during the full analysis period.
+<br><br>
+<img width="285" height="117" alt="image" src="https://github.com/user-attachments/assets/0c0e8848-c63a-43b0-81f2-34bace5389e8" />
+<br><br>
 
 ---
 
-### 2. Is the business seasonal, and how strongly?
+## 2. How many orders and units were sold?
 
-**Answer:** Yes, sharply. **Q4 delivers £32,090 (36.2%)** of annual revenue, and November alone (**£14,877**) is nearly three times the weakest month, October (**£4,840**).
-
-| Half | Revenue | Orders | AOV |
-|---|---:|---:|---:|
-| Jan–Jun | £35,132 | 153 | £229.62 |
-| Jul–Dec | £53,435 | 167 | £319.97 |
-
-**Insight:** November and December together carry **30.8%** of the year in two months. October's dip immediately before the peak looks like customers holding back rather than a genuine demand collapse.
-
-**Recommendation:** Lock inventory and staffing decisions by end of September. Plan cash flow around the fact that roughly a third of the year's revenue lands in a 60-day window — and use October for pre-orders instead of discounting.
+**Answer:**  
+The dataset contains approximately **23.64K orders** and **5.57M units sold**.
+<br><br>
+<img width="521" height="138" alt="image" src="https://github.com/user-attachments/assets/5c1d8a8c-d512-4d53-81fa-8a57d3354eda" />
+<br><br>
+<img width="524" height="135" alt="image" src="https://github.com/user-attachments/assets/8122bf05-1fea-4228-8461-fc8b9715a663" />
+<br><br>
 
 ---
 
-### 3. How concentrated is revenue across the catalogue?
+## 3. What is the average value of a customer order?
 
-**Answer:** Highly. The **top 3 products carry 38.9%** of revenue, the top 5 carry 55.3%, and the top 10 of 16 products carry **83.3%**.
-
-| Rank | Product | Revenue | Share |
-|---|---|---:|---:|
-| 1 | Regency Cakestand 3 Tier | £16,866 | 19.0% |
-| 2 | Spotty Bunting | £9,097 | 10.3% |
-| 3 | Wood Black Board Ant White Finish | £8,527 | 9.6% |
-| 4 | Party Bunting | £7,979 | 9.0% |
-| 5 | Jam Making Set With Jars | £6,533 | 7.4% |
-
-**Insight:** One product — the Regency Cakestand — accounts for nearly a fifth of the business on just 1,287 units. A stockout on that single SKU is a material revenue event, not an operational inconvenience.
-
-**Recommendation:** Give the top 3 SKUs their own safety-stock policy and supplier redundancy. Everything below rank 10 (16.7% of revenue combined) can run on a leaner reorder rule.
+**Answer:**  
+The Executive Overview reports an **Average Order Value of about 423.22**, with a **median basket value of 242.75**.
+<br><br>
+<img width="299" height="119" alt="image" src="https://github.com/user-attachments/assets/c058e52b-8722-4721-ab07-aae057acc6de" />
+<br><br>
 
 ---
 
-### 4. Do high-volume products also produce high value?
+## 4. Which country generates the most revenue?
 
-**Answer:** No — volume and value diverge sharply.
-
-| Product | Units | Revenue | Avg price |
-|---|---:|---:|---:|
-| Jumbo Bag Red Retrospot | 2,079 | £4,349 | £2.09 |
-| White Hanging Heart T-Light Holder | 1,977 | £5,111 | £2.59 |
-| Pack Of 72 Retrospot Cake Cases | 1,910 | £1,058 | £0.55 |
-| **Regency Cakestand 3 Tier** | **1,287** | **£16,866** | **£13.10** |
-
-**Insight:** The Cakestand moves 38% fewer units than the Jumbo Bag yet earns nearly four times the revenue. Meanwhile the Cake Cases are the third-highest volume item and contribute only **1.2%** of revenue while consuming picking, packing and shipping capacity like any other line.
-
-**Recommendation:** Stop ranking the catalogue by units. Judge low-price, high-volume items on their attach rate to larger baskets — if they don't pull a bigger order along with them, they are costing more in handling than they return.
+**Answer:**  
+The **United Kingdom is the dominant market**, generating approximately **8.44M** and contributing about **84% of total revenue** across **38 markets**.
+<br><br>
+<img width="399" height="435" alt="image" src="https://github.com/user-attachments/assets/52ad1550-1b2d-4bb0-826e-3d9dd470c63d" />
+<br><br>
+<img width="665" height="126" alt="image" src="https://github.com/user-attachments/assets/fddb5981-1c8a-4677-890c-e9de60a08cff" />
+<br><br>
 
 ---
 
-### 5. What does a typical order look like, and which orders actually matter?
+## 5. How does sales performance change over time?
 
-**Answer:** The median order is **£212.42** against an average of **£276.77** — a right-skewed distribution, so the average overstates the typical customer.
+**Answer:**  
+Sales generally strengthen toward the later months of 2011, with a noticeable increase from **September through November**. November shows the strongest monthly performance in the trend chart.
 
-| Order band | Orders | % of orders | Revenue | % of revenue |
-|---|---:|---:|---:|---:|
-| Under £100 | 83 | 25.9% | £4,356 | 4.9% |
-| £100–£400 | 166 | 51.9% | £39,385 | 44.5% |
-| £400 and above | 71 | 22.2% | £44,826 | **50.6%** |
+<br><br>
+<img width="750" height="479" alt="image" src="https://github.com/user-attachments/assets/9dbbb443-c294-4afd-b0fb-dc822ae08d0a" />
+<br><br>
+---
 
-**Insight:** The top fifth of orders produces more than half of all revenue. Orders at 2× AOV or higher (35 of them, **10.9%**) alone account for **31.1%** of the year.
+## 6. What was the strongest sales period?
 
-**Recommendation:** Set the free-shipping or volume-discount threshold just above the median (~£250). Moving orders from the middle band into the £400+ band is worth far more than chasing additional sub-£100 orders, which return roughly £52 each.
+**Answer:**  
+The dashboard identifies **2011-11-14** as the peak trading date, with approximately **112.29K in revenue**.
+
+<br><br>
+<img width="212" height="143" alt="image" src="https://github.com/user-attachments/assets/8d3eca8d-38b1-4c21-a105-be77735508de" />
+<br><br>
 
 ---
 
-### 6. Are international customers worth more than domestic ones?
+## 7. Which products generate the most revenue?
 
-**Answer:** Per order, yes. International orders average **£311.11** against the UK's **£255.05** — about **22% higher**.
+**Answer:**  
+The leading products shown in the dashboard include:
 
-| Segment | Revenue | Orders | AOV |
-|---|---:|---:|---:|
-| United Kingdom | £49,989 | 196 (61%) | £255.05 |
-| International (9 markets) | £38,578 | 124 (39%) | £311.11 |
-
-**Insight:** The UK produces more orders but smaller ones. Export customers order less frequently and buy more each time — consistent with shipping cost being a threshold that customers batch around. In November and December international revenue actually overtook the UK (£8,131 and £7,171 versus £6,745 and £5,202).
-
-**Recommendation:** Acquisition spend in export markets deserves a higher allowance per customer than UK spend, because each converted order is worth 22% more. Keep testing whether reducing export shipping friction converts batching into frequency.
+<br><br>
+<img width="382" height="248" alt="image" src="https://github.com/user-attachments/assets/84d32f3a-bbaf-4529-8e41-3271d552740e" />
+<br><br>
 
 ---
 
-### 7. How much of the business depends on repeat buyers?
+## 8. Who are the highest-value customers?
 
-**Answer:** **58.6% of customers (95 of 162) order more than once**, and they generate **78.2% of revenue**. Average orders per customer: **1.98**.
+**Answer:**  
+**Customer 14646** is the highest-revenue customer at approximately **279.49K**. Other major customers include **18102, 17450, 14911, and 12415**.
 
-**Insight:** A minority of one-time buyers (41.4% of the base) contributes barely a fifth of revenue. The economics live in the second purchase — that transition, not the first sale, is the real conversion event.
+<br><br>
+<img width="1543" height="472" alt="image" src="https://github.com/user-attachments/assets/e13abeec-541f-446f-924c-002b458c64e0" />
+<br><br>
 
-**Recommendation:** Measure and target the first-to-second-order window explicitly. A post-purchase sequence aimed at the 67 single-order customers has a larger addressable upside than equivalent spend on new-customer acquisition.
-
----
-
-### 8. Is there dangerous customer concentration?
-
-**Answer:** No. The largest customer represents **2.3%** of revenue and the top 10 combined only **18.1%**. But value is still tiered:
-
-| Segment (vs £546.71 average customer value) | Customers | % of base | Revenue | % of revenue |
-|---|---:|---:|---:|---:|
-| Champions (≥2× average) | 21 | 13.0% | £29,521 | 33.3% |
-| Core (1–2× average) | 43 | 26.5% | £33,111 | 37.4% |
-| Casual (0.5–1× average) | 42 | 25.9% | £17,629 | 19.9% |
-| Occasional (<0.5× average) | 56 | 34.6% | £8,306 | 9.4% |
-
-**Insight:** Losing any single account is survivable — losing the 21 Champions would remove a third of the business. Concentration risk sits at the segment level, not the account level.
-
-**Recommendation:** Run retention against the 64 Champion and Core customers (39.5% of the base, 70.7% of revenue) as a named list with an owner. The 56 Occasional customers are a reactivation experiment, not a service priority.
 
 ---
 
-### 9. Is growth coming from more orders or bigger orders?
+## 9. How concentrated is revenue among the top customers?
 
-**Answer:** Bigger orders. Comparing halves: revenue rose **+52.1%**, units rose **+55.5%**, but order count rose only **+9.2%** (153 → 167). Average order value climbed **+39.3%**, from £229.62 to £319.97.
+**Answer:**  
+The dashboard insight indicates that the **top 6 customers contribute about 10.9% of total revenue**, with Customer **14646** as the largest individual contributor.
 
-**Insight:** The customer base is not meaningfully wider in H2 — the same buyers are buying more per visit. That is basket growth, and it is more fragile than order growth, because it depends on seasonal intent rather than a larger audience.
+<br><br>
+<img width="493" height="461" alt="image" src="https://github.com/user-attachments/assets/f6d81a9d-a874-49da-b3dc-b963eb2200de" />
+<br><br>
 
-**Recommendation:** Do not read the H2 revenue jump as market expansion. The dashboard's Day / Month / Year toggle makes this visible: switching from Month to Day shows the November spike concentrated in a handful of trading days rather than distributed across the month.
 
 ---
 
-### 10. Can the numbers be trusted when the data source misbehaves?
+## 10. What is the overall customer value and customer base?
 
-**Answer:** The pipeline is defensive at every stage, and the dashboard reports its own state rather than failing silently.
+**Answer:**  
+The dashboard contains approximately **4.37K registered customers**, with an **average LTV of about 2.29K**.
 
-| Failure mode | Behaviour |
+<br><br>
+<img width="1587" height="138" alt="image" src="https://github.com/user-attachments/assets/1b047ed1-ae56-4d91-ba4c-e8be06dd5b80" />
+<br><br>
+
+> If the LTV measure is calculated only as revenue divided by customers for this dataset period, consider naming it **Average Revenue per Customer** instead of Lifetime Value unless it truly measures the customer's full lifetime relationship.
+
+---
+
+# Business Recommendations
+
+Based on the dashboard findings:
+
+1. **Reduce dependence on the United Kingdom**  
+   Around 84% of revenue comes from the UK. The business should explore growth opportunities in other markets such as Switzerland and Sweden and use the Country filter to identify markets with increasing demand.
+
+2. **Prepare inventory and campaigns before the September–November peak**  
+   Revenue increases strongly toward November. Inventory, staffing, and promotions should be planned before the peak period rather than after demand has already increased.
+
+3. **Protect and grow high-value customer relationships**  
+   Customers such as 14646, 18102, and 17450 contribute significant revenue. Consider VIP offers, loyalty programs, personalized promotions, or account-based retention campaigns.
+
+4. **Prioritize top-performing products while continuing product discovery**  
+   Products such as DOTCOM POSTAGE and REGENCY CAKESTAND 3 TIER are strong revenue contributors. Maintain availability for these products, but continue monitoring the broader catalog because the top 10 products represent only a limited portion of overall product revenue.
+
+5. **Use AOV strategies to increase revenue without relying only on more orders**  
+   Product bundles, quantity discounts, recommendations, and cross-selling can help increase the value of each transaction.
+
+6. **Investigate peak days and unusual drops**  
+   Review the products, customers, and countries responsible for the November peak. Also be careful when interpreting December because the displayed dataset ends on **December 9, 2011**, so December is only a partial month.
+
+7. **Standardize KPI definitions before final presentation**  
+   Make sure AOV / Avg Order Revenue, currency symbols, customer-share percentages, and other repeated KPIs use consistent definitions across all dashboard pages.
+
+---
+
+# How to Use the Interactive Filters
+
+### Country Dropdown
+
+Use the Country dropdown to answer questions such as:
+
+- Which country produces the most revenue?
+- Which products perform best in a selected country?
+- Which customers are most valuable within that market?
+- Does the country's sales trend follow the overall business trend?
+
+### Date Slider
+
+Use the Date slider to:
+
+- Compare different months or periods
+- Identify seasonal changes
+- Investigate the November sales peak
+- Compare customer and product performance over time
+- Avoid comparing a partial month directly with a complete month
+
+Using **Country + Date together** allows the dashboard to move from a general company overview to a focused market and time-period analysis.
+
+---
+
+# Dashboard Pages and Their Purpose
+
+| Page | Main Purpose |
 |---|---|
-| Apps Script unreachable, HTTP error, or 8s timeout | Falls back to the development dataset; status panel flips to amber "Development · mock data" |
-| Sheet contains only headers | Returns `status: 'empty'` with a safe empty payload — never `null` or `undefined` |
-| Currency strings like `£1,234.56`, `(12.30)`, `1.234.56`, `""` | `cleanCurrency()` strips non-numeric characters via regex and returns a number, defaulting to **0** instead of `NaN` |
-| Malformed or blank rows | Dropped during normalisation with a `console.error` carrying message, stack and context |
-| Live connection succeeds | 3-second controlled delay, then render — the loading state is deliberate, not incidental |
-
-**Insight:** Currency arriving as a formatted string is the single most common cause of silently wrong dashboard totals. Every arithmetic path here — KPI cards, chart series, table columns — goes through the same `cleanCurrency()` helper, so there is no second implementation to drift out of sync.
-
-**Recommendation:** Read the status indicator in the right sidebar before quoting any figure. Amber means the numbers on screen are sample data, not the business.
+| Executive Overview | Overall revenue, orders, units, AOV, trends, country performance, and smart insights |
+| Orders Overview | Order volume, average order size, order revenue, daily trend, and detailed invoices |
+| Products Overview | Unique products, units sold, product revenue, top products, and detailed product performance |
+| Customers Overview | Customer count, customer value, top customers, concentration, and customer insights |
 
 ---
 
-## Conclusion
+# Tools Used
 
-Across all ten questions the same structural pattern appears: **this business is concentrated, and its concentration is where both the risk and the opportunity sit.**
-
-- **Concentrated in product** — 3 SKUs carry 38.9% of revenue, one of them 19.0% on its own.
-- **Concentrated in time** — 36.2% of the year lands in Q4, 30.8% in November and December alone.
-- **Concentrated in order size** — the top 22.2% of orders produce 50.6% of revenue.
-- **Concentrated in customer segment** — 39.5% of customers produce 70.7% of revenue, and repeat buyers produce 78.2%.
-
-The one place concentration is *absent* is geography and key accounts: ten markets with no single export market above 10%, and no customer above 2.3%. That is a healthy shape — the exposure is to seasons and hero products, not to a fragile relationship.
-
-Three actions follow directly from the data, in priority order:
-
-1. **Protect the top 3 SKUs and the Q4 window.** Safety stock, supplier redundancy and a locked September planning deadline defend the 38.9% and 36.2% of revenue that everything else depends on.
-2. **Engineer bigger baskets, not more small orders.** With sub-£100 orders returning ~£52 each and the £400+ band delivering half of revenue, thresholds and bundles beat volume acquisition.
-3. **Own the second purchase.** Repeat customers are 58.6% of the base but 78.2% of revenue; the 67 single-order customers are the clearest measurable upside on the board.
-
-The final question matters as much as the nine before it. Every figure above is only as good as the pipeline that produced it — a single shared `cleanCurrency()` function, a consistent payload shape that never returns `undefined`, and an explicit live-versus-sample indicator. **A dashboard that quietly shows the wrong number is worse than one that shows none**, which is why this build states its data source on screen before it states its totals.
+- **Power BI**
+- **Power Query** for data cleaning and transformation
+- **DAX** for KPIs, measures, rankings, and dynamic insights
+- **Excel / CSV source data** for retail transaction records
 
 ---
 
-## Method and reproducibility
+# Key Skills Demonstrated
 
-- Every statistic in this document was computed from the same aggregation functions the dashboard renders from (`normalise()` → `aggregate()`), not from a separate analysis script with its own logic — so the README and the UI cannot disagree.
-- The development dataset is generated by a seeded PRNG (`mulberry32`), so the figures are stable across runs and reviewers.
-- The `cleanCurrency()` helper was verified against 13 edge cases (nulls, empty strings, parenthesised negatives, European decimal separators, non-numeric junk) plus empty-dataset and malformed-row runs.
-- Code in this repository was generated with AI assistance (Claude) and then specified, tested, corrected and validated by hand — the verification steps above are the human contribution.
+- Data cleaning and preparation
+- Data modeling
+- DAX measure creation
+- KPI development
+- Time-series analysis
+- Product analysis
+- Customer analysis
+- Market analysis
+- Interactive filtering
+- Business insight generation
+- Dashboard design and storytelling
+
+---
+
+# Conclusion
+
+This dashboard transforms retail transaction data into business-focused insights covering **sales, orders, products, customers, markets, and time**.
+
+The main findings show a business with approximately **10M in revenue**, strong dependence on the **United Kingdom**, a major sales peak around **November 2011**, several high-value products and customers, and opportunities to improve customer retention, geographic diversification, and seasonal planning.
+
+The Country dropdown and Date slider make the report interactive, allowing users to move from the overall business view to more specific questions about individual markets and time periods.
