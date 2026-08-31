@@ -138,8 +138,6 @@ The dashboard contains approximately **4.37K registered customers**, with an **a
 <img width="1587" height="138" alt="image" src="https://github.com/user-attachments/assets/1b047ed1-ae56-4d91-ba4c-e8be06dd5b80" />
 <br><br>
 
-> If the LTV measure is calculated only as revenue divided by customers for this dataset period, consider naming it **Average Revenue per Customer** instead of Lifetime Value unless it truly measures the customer's full lifetime relationship.
-
 ---
 
 # Business Recommendations
